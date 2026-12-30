@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d37"><meta name="description" content="A personal remote .NET job search, application tracker and resume studio.">
+<title>JobDesk — Night Shift</title><link rel="stylesheet" href="styles.css"><script src="core.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#discover"><span class="brandmark"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M4 9h16v11H4zM9 9V5h6v4M4 13h16M10 13v2h4v-2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span>JobDesk<small>NIGHT SHIFT</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button data-view="discover" class="nav-item active"><span>⌕</span> Discover jobs</button>
+    <button data-view="saved" class="nav-item"><span>◇</span> Saved jobs <b id="saved-count">0</b></button>
+    <button data-view="applications" class="nav-item"><span>▤</span> Applications <b id="app-count">0</b></button>
+    <button data-view="resume" class="nav-item"><span>▧</span> Resume studio</button>
+    <button data-view="settings" class="nav-item"><span>⚙</span> Settings & sources</button>
+  </nav>
+  <div class="side-bottom"><div class="timezone"><span class="moon">☾</span><div><strong>US / India clocks</strong><small id="clock">Loading clocks…</small></div></div><div class="account"><span class="avatar">.N</span><div><b>.NET Full Stack</b><small>Personal workspace</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div><button id="menu" aria-label="Open navigation">☰</button><span id="breadcrumb">Workspace / Discover jobs</span></div><div class="top-right"><span class="privacy"><span class="status-dot"></span> Local profile</span><button class="icon-button" id="settings-link" title="Settings" aria-label="Settings">⚙</button></div></header>
+<div class="content">
+<section id="view-discover" class="view">
+  <div class="hero"><div><p class="eyebrow">REMOTE CAREER SEARCH</p><h1>Find your next contract.</h1><p>Discover .NET full-stack roles that fit your skills and working hours.</p></div><button id="refresh" class="button primary"><span>↻</span> Refresh job feeds</button></div>
+  <div class="stats">
+    <article><div class="stat-icon mint">⌕</div><span>Matching jobs</span><strong id="total-stat">—</strong><small>From available feeds</small></article>
+    <article><div class="stat-icon navy">◷</div><span>Contract / freelance</span><strong id="contract-stat">—</strong><small>Flexible work opportunities</small></article>
+    <article><div class="stat-icon amber">☾</div><span>US / night shift leads</span><strong id="shift-stat">—</strong><small>Verify hours & eligibility</small></article>
+    <article><div class="stat-icon lavender">▤</div><span>Applications</span><strong id="tracker-stat">0</strong><small>Tracked on this device</small></article>
+  </div>
+  <section class="search-panel"><div class="search-row"><label class="searchbox"><span>⌕</span><input id="query" type="search" placeholder="Search title, company or skill (e.g. ASP.NET Core)"></label><button id="search" class="button primary">Search jobs</button></div>
+  <div class="filter-row"><label>Employment<select id="type-filter"><option value="contract">Contract / freelance</option><option value="all">All employment types</option><option value="full">Full-time</option><option value="part">Part-time</option></select></label><label>Location / time zone<select id="geo-filter"><option value="eligible">India / worldwide / unknown</option><option value="all">All locations</option><option value="us">US / night shift signals</option><option value="india">India / worldwide stated</option></select></label><label>Source<select id="source-filter"><option value="all">All sources</option><option>Remotive</option><option>Jobicy</option><option>Himalayas</option><option>Imported</option></select></label><label>Sort by<select id="sort-filter"><option value="match">Best skill match</option><option value="recent">Most recent</option><option value="shift">Shift relevance</option></select></label><button id="reset" class="text-button">Reset</button></div>
+  <div class="chips" id="skill-chips"></div></section>
+  <div class="results-head"><div><h2>Job opportunities <span id="result-count" class="count">0</span></h2><p id="feed-status" role="status">Loading job feeds…</p></div><button id="import-job" class="button secondary">＋ Add job / JD</button></div>
+  <div id="results" class="cards" aria-live="polite"></div><div id="pagination" class="pagination"></div>
+</section>
+<section id="view-saved" class="view" hidden><div class="hero"><div><h1>Saved jobs</h1><p>Shortlist opportunities and pick up where you left off.</p></div></div><div id="saved-results" class="cards"></div></section>
+<section id="view-applications" class="view" hidden><div class="hero"><div><h1>Applications</h1><p>Prepare, review and track every submission.</p></div><button id="export-tracker" class="button secondary">Export tracker CSV</button></div>
+<div class="notice"><strong>Automated application workflow</strong><p>Prepare drafts automatically. Job-board applications still require you to submit on the source website. For a verified, employer-provided application email on an imported job, export your approved queue and use the included local email sender.</p><button id="export-queue" class="button primary">Export approved email queue</button></div><div class="list-panel" id="applications-list"></div></section>
+<section id="view-resume" class="view" hidden><div class="hero"><div><h1>Resume studio</h1><p>Tailor your resume to a job description without inventing qualifications.</p></div><button id="profile-link" class="button secondary">Edit profile</button></div>
+<div class="studio"><div class="panel"><h2>Job description</h2><label>Choose a job<select id="resume-job"><option value="">Paste a custom JD</option></select></label><label>Target role<input id="resume-title" placeholder=".NET Full Stack Developer"></label><label>Job description<textarea id="resume-jd" rows="12" placeholder="Paste the full job description here…"></textarea></label><button class="button primary wide" id="generate">Generate tailored resume</button><p class="muted">Free, offline keyword tailoring. Your profile stays in your browser.</p></div><div class="panel"><div class="panel-head"><h2>Tailored resume</h2><span id="resume-match" class="pill">No draft</span></div><div id="resume-gaps" class="muted"></div><label>Review & edit before applying<textarea id="resume-output" rows="16" placeholder="Your tailored resume will appear here…"></textarea></label><div class="button-row"><button class="button secondary" id="copy-resume">Copy</button><button class="button secondary" id="download-resume">Download text</button><button class="button primary" id="print-resume">Print / Save PDF</button></div></div></div></section>
+<section id="view-settings" class="view" hidden><div class="hero"><div><h1>Settings & sources</h1><p>Set your preferences and manage your private candidate profile.</p></div></div><div class="studio">
+<div class="panel"><h2>My candidate profile</h2><p class="muted">Only record genuine skills and achievements. All fields are kept in browser storage.</p>
+<form id="profile-form"><label>Full name<input name="name" placeholder="Your name"></label><label>Email<input name="email" type="email" placeholder="you@example.com"></label><label>Phone / contact<input name="phone" placeholder="+91 …"></label><label>Location<input name="location" placeholder="India"></label><label>Years of experience<input name="years" type="number" min="0" max="70"></label><label>Professional headline<input name="headline"></label><label>Skills (comma separated)<textarea name="skills" rows="3"></textarea></label><label>Professional summary<textarea name="summary" rows="4"></textarea></label><label>Experience / achievements (one bullet per line)<textarea name="experience" rows="7" placeholder="Company, title, dates — your actual achievements"></textarea></label><label>Education / certifications<textarea name="education" rows="3"></textarea></label><button class="button primary wide" type="submit">Save profile</button></form></div>
+<div class="panel"><h2>Job feed health</h2><p class="muted">Search uses the latest downloaded snapshot plus browser-supported live feeds. Source availability and posting delays vary.</p><div id="source-health"></div><button class="button secondary wide" id="settings-refresh">Refresh feeds now</button><h2 class="section-space">Your data</h2><p class="muted">Back up this device's private profile, saved jobs, and applications. Never upload the backup into a public GitHub repository.</p><div class="button-row"><button class="button secondary" id="backup">Export backup</button><label class="button secondary file-label">Import backup<input type="file" id="restore" accept="application/json"></label></div><button class="text-button danger" id="clear-data">Clear local data</button><h2 class="section-space">More job sources</h2><p class="muted">These sites are not scraped. Use their own search and apply pages, then import a JD here.</p><div id="external-links" class="external-links"></div></div></div></section>
+</div>
+<footer>JobDesk · Public job feeds, private application workspace. Confirm location, job status and employer authorization before applying.</footer>
+</main></div>
+<dialog id="job-dialog"><div class="modal-content"><button class="close" id="close-job" aria-label="Close">×</button><div id="job-detail"></div></div></dialog>
+<dialog id="import-dialog"><div class="modal-content"><button class="close" id="close-import" aria-label="Close">×</button><h2>Add a job description</h2><form id="job-form"><label>Job title<input name="title" required></label><label>Company<input name="company" required></label><label>Job link (https://)<input name="url" type="url"></label><label>Employment type<select name="type"><option>Contract</option><option>Freelance</option><option>Full-time</option><option>Part-time</option><option>Unknown</option></select></label><label>Location / time zone<input name="location" placeholder="Worldwide, India, US hours…"></label><label>Job description<textarea name="description" required rows="7"></textarea></label><label>Direct application email (optional)<input name="email" type="email" placeholder="Only if employer explicitly requests email applications"></label><label class="check"><input name="verified" type="checkbox"> I verified that the employer accepts applications at this email.</label><button class="button primary wide">Add job</button></form></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

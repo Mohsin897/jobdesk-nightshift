@@ -1,0 +1,9 @@
+.env
+*.private.json
+jobdesk-private-*
+jobdesk-approved-email-queue.json
+jobdesk-applications.csv
+tailored-resume.txt
+application-draft.txt
+__pycache__/
+node_modules/
